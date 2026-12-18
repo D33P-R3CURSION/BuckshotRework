@@ -69,7 +69,11 @@ static function AddBuckshotFalloffToWeapon(X2WeaponTemplate WeaponTemplate)
 		return;
 
 	if (WeaponTemplate.WeaponCat == 'SawedOffShotgun')
+	{
 		ApplySawedOffBaseDamage(WeaponTemplate);
+		if (WeaponTemplate.Abilities.Find('SawedOffShotgunDamageModifierCovertype') == INDEX_NONE)
+			WeaponTemplate.Abilities.AddItem('SawedOffShotgunDamageModifierCovertype');
+	}
 
 	if (WeaponTemplate.Abilities.Find('BuckshotDamageFalloff') == INDEX_NONE)
 		WeaponTemplate.Abilities.AddItem('BuckshotDamageFalloff');

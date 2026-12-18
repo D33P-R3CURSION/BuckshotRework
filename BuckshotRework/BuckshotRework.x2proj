@@ -26,6 +26,7 @@
     <Content Include="Src\BuckshotRework\Classes\X2DownloadableContentInfo_BuckshotRework.uc" />
     <Content Include="Src\BuckshotRework\Classes\X2Ability_BuckshotRework.uc" />
     <Content Include="Src\BuckshotRework\Classes\X2Effect_BuckshotDamageFalloff.uc" />
+    <Content Include="Src\BuckshotRework\Classes\X2Effect_BuckshotCoverType.uc" />
   </ItemGroup>
   <Import Project="$(MSBuildLocalExtensionPath)\XCOM2.targets" />
 </Project>
