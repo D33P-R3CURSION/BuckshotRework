@@ -8,7 +8,11 @@
 //  Copyright (c) 2016 Firaxis Games, Inc. All rights reserved.
 //---------------------------------------------------------------------------------------
 
-class X2DownloadableContentInfo_BuckshotRework extends X2DownloadableContentInfo;
+class X2DownloadableContentInfo_BuckshotRework extends X2DownloadableContentInfo config(Game);
+
+var config WeaponDamageValue SawedOffCVBaseDamage;
+var config WeaponDamageValue SawedOffMGBaseDamage;
+var config WeaponDamageValue SawedOffBMBaseDamage;
 
 /// <summary>
 /// This method is run if the player loads a saved game that was created prior to this DLC / Mod being installed, and allows the 
@@ -64,6 +68,23 @@ static function AddBuckshotFalloffToWeapon(X2WeaponTemplate WeaponTemplate)
 	if (WeaponTemplate.WeaponCat != 'shotgun' && WeaponTemplate.WeaponCat != 'SawedOffShotgun')
 		return;
 
+	if (WeaponTemplate.WeaponCat == 'SawedOffShotgun')
+		ApplySawedOffBaseDamage(WeaponTemplate);
+
 	if (WeaponTemplate.Abilities.Find('BuckshotDamageFalloff') == INDEX_NONE)
 		WeaponTemplate.Abilities.AddItem('BuckshotDamageFalloff');
+}
+
+static function ApplySawedOffBaseDamage(X2WeaponTemplate WeaponTemplate)
+{
+	local string TemplateName;
+
+	TemplateName = string(WeaponTemplate.DataName);
+
+	if (InStr(TemplateName, "CV",, true) != INDEX_NONE)
+		WeaponTemplate.BaseDamage = default.SawedOffCVBaseDamage;
+	else if (InStr(TemplateName, "MG",, true) != INDEX_NONE)
+		WeaponTemplate.BaseDamage = default.SawedOffMGBaseDamage;
+	else if (InStr(TemplateName, "BM",, true) != INDEX_NONE)
+		WeaponTemplate.BaseDamage = default.SawedOffBMBaseDamage;
 }
