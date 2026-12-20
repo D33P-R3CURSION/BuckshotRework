@@ -31,7 +31,8 @@ function int GetAttackingDamageModifier(
 	if (TargetUnit == none || WeaponState == none || !TargetUnit.GetMyTemplate().bCanTakeCover)
 		return 0;
 
-	if (AbilityState.SourceWeapon.ObjectID != EffectState.ApplyEffectParameters.ItemStateObjectRef.ObjectID)
+	if (AbilityState.SourceWeapon.ObjectID != EffectState.ApplyEffectParameters.ItemStateObjectRef.ObjectID &&
+		!IsUnderbarrelShotgunAbility(AbilityState.GetMyTemplateName()))
 		return 0;
 
 	`TACTICALRULES.VisibilityMgr.GetVisibilityInfo(Attacker.ObjectID, TargetUnit.ObjectID, VisInfo, HistoryIndex);
@@ -48,4 +49,9 @@ function int GetAttackingDamageModifier(
 		return DamageModifier;
 
 	return 0;
+}
+
+static function bool IsUnderbarrelShotgunAbility(name AbilityName)
+{
+	return AbilityName == 'Fire_UBS_Conv' || AbilityName == 'Fire_UBS_Mag' || AbilityName == 'Fire_UBS_Beam';
 }
