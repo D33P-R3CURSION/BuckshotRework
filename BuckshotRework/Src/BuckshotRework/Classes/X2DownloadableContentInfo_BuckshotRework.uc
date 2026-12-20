@@ -13,6 +13,7 @@ class X2DownloadableContentInfo_BuckshotRework extends X2DownloadableContentInfo
 var config WeaponDamageValue SawedOffCVBaseDamage;
 var config WeaponDamageValue SawedOffMGBaseDamage;
 var config WeaponDamageValue SawedOffBMBaseDamage;
+var config int ShotgunCritBonus;
 
 /// <summary>
 /// This method is run if the player loads a saved game that was created prior to this DLC / Mod being installed, and allows the 
@@ -68,12 +69,10 @@ static function AddBuckshotFalloffToWeapon(X2WeaponTemplate WeaponTemplate)
 	if (WeaponTemplate.WeaponCat != 'shotgun' && WeaponTemplate.WeaponCat != 'SawedOffShotgun')
 		return;
 
-	if (WeaponTemplate.WeaponCat == 'SawedOffShotgun')
-	{
-		ApplySawedOffBaseDamage(WeaponTemplate);
-		if (WeaponTemplate.Abilities.Find('SawedOffShotgunDamageModifierCovertype') == INDEX_NONE)
-			WeaponTemplate.Abilities.AddItem('SawedOffShotgunDamageModifierCovertype');
-	}
+	ApplySawedOffBaseDamage(WeaponTemplate);
+	if (WeaponTemplate.Abilities.Find('DamageModifierCovertype') == INDEX_NONE)
+		WeaponTemplate.Abilities.AddItem('DamageModifierCovertype');
+	WeaponTemplate.CritChance += default.ShotgunCritBonus;
 
 	if (WeaponTemplate.Abilities.Find('BuckshotDamageFalloff') == INDEX_NONE)
 		WeaponTemplate.Abilities.AddItem('BuckshotDamageFalloff');

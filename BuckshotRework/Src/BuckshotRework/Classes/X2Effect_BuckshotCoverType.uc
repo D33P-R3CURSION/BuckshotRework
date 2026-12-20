@@ -1,7 +1,7 @@
 class X2Effect_BuckshotCoverType extends X2Effect_Persistent config(Game);
 
-var config float SAWEDOFF_SHOTGUN_DAMAGE_HALFCOVERTMODIFIER;
-var config float SAWEDOFF_SHOTGUN_DAMAGE_FULLCOVERTMODIFIER;
+var config float DAMAGE_HALFCOVERTMODIFIER;
+var config float DAMAGE_FULLCOVERTMODIFIER;
 
 function int GetAttackingDamageModifier(
 	XComGameState_Effect EffectState,
@@ -38,9 +38,9 @@ function int GetAttackingDamageModifier(
 	CoverType = VisInfo.TargetCover;
 
 	if (CoverType == CT_MidLevel)
-		DamageModifier = int(CurrentDamage * SAWEDOFF_SHOTGUN_DAMAGE_HALFCOVERTMODIFIER) * -1;
+		DamageModifier = int(CurrentDamage * DAMAGE_HALFCOVERTMODIFIER) * -1;
 	else if (CoverType == CT_Standing)
-		DamageModifier = int(CurrentDamage * SAWEDOFF_SHOTGUN_DAMAGE_FULLCOVERTMODIFIER) * -1;
+		DamageModifier = int(CurrentDamage * DAMAGE_FULLCOVERTMODIFIER) * -1;
 	else
 		return 0;
 
