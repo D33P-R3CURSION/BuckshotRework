@@ -15,9 +15,11 @@ function int GetAttackingDamageModifier(
 	local XComGameStateHistory History;
 	local XComGameState_Unit TargetUnit;
 	local XComGameState_Item WeaponState;
+	local X2WeaponTemplate WeaponTemplate;
 	local GameRulesCache_VisibilityInfo VisInfo;
 	local ECoverType CoverType;
 	local int HistoryIndex, DamageModifier;
+	local bool bUnderbarrelShotgunAttack;
 
 	if (!class'XComGameStateContext_Ability'.static.IsHitResultHit(AppliedData.AbilityResultContext.HitResult) ||
 		AppliedData.AbilityResultContext.HitResult == eHit_Crit)
@@ -31,9 +33,16 @@ function int GetAttackingDamageModifier(
 	if (TargetUnit == none || WeaponState == none || !TargetUnit.GetMyTemplate().bCanTakeCover)
 		return 0;
 
-	if (AbilityState.SourceWeapon.ObjectID != EffectState.ApplyEffectParameters.ItemStateObjectRef.ObjectID &&
-		!IsUnderbarrelShotgunAbility(AbilityState.GetMyTemplateName()))
-		return 0;
+	bUnderbarrelShotgunAttack = IsUnderbarrelShotgunAbility(AbilityState.GetMyTemplateName());
+	if (!bUnderbarrelShotgunAttack)
+	{
+		if (AbilityState.SourceWeapon.ObjectID != EffectState.ApplyEffectParameters.ItemStateObjectRef.ObjectID)
+			return 0;
+
+		WeaponTemplate = X2WeaponTemplate(WeaponState.GetMyTemplate());
+		if (WeaponTemplate == none || (WeaponTemplate.WeaponCat != 'shotgun' && WeaponTemplate.WeaponCat != 'SawedOffShotgun'))
+			return 0;
+	}
 
 	`TACTICALRULES.VisibilityMgr.GetVisibilityInfo(Attacker.ObjectID, TargetUnit.ObjectID, VisInfo, HistoryIndex);
 	CoverType = VisInfo.TargetCover;

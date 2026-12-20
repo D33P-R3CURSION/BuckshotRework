@@ -14,6 +14,11 @@ var config WeaponDamageValue SawedOffCVBaseDamage;
 var config WeaponDamageValue SawedOffMGBaseDamage;
 var config WeaponDamageValue SawedOffBMBaseDamage;
 
+static function OnPreCreateTemplates()
+{
+	`LOG("Point Blank version 0.6 loaded",, 'PointBlank');
+}
+
 /// <summary>
 /// This method is run if the player loads a saved game that was created prior to this DLC / Mod being installed, and allows the 
 /// DLC / Mod to perform custom processing in response. This will only be called once the first time a player loads a save that was

@@ -17,7 +17,9 @@ function int GetAttackingDamageModifier(
 	local XComGameStateHistory History;
 	local XComGameState_Unit TargetUnit;
 	local XComGameState_Item WeaponState;
+	local X2WeaponTemplate WeaponTemplate;
 	local int Tiles, FalloffIndex, DamageReduction;
+	local bool bUnderbarrelShotgunAttack;
 
 	if (DamageFalloff.Length == 0 || CurrentDamage <= 1)
 		return 0;
@@ -32,9 +34,16 @@ function int GetAttackingDamageModifier(
 	if (TargetUnit == none || WeaponState == none)
 		return 0;
 
-	if (AbilityState.SourceWeapon.ObjectID != EffectState.ApplyEffectParameters.ItemStateObjectRef.ObjectID &&
-		!IsUnderbarrelShotgunAbility(AbilityState.GetMyTemplateName()))
-		return 0;
+	bUnderbarrelShotgunAttack = IsUnderbarrelShotgunAbility(AbilityState.GetMyTemplateName());
+	if (!bUnderbarrelShotgunAttack)
+	{
+		if (AbilityState.SourceWeapon.ObjectID != EffectState.ApplyEffectParameters.ItemStateObjectRef.ObjectID)
+			return 0;
+
+		WeaponTemplate = X2WeaponTemplate(WeaponState.GetMyTemplate());
+		if (WeaponTemplate == none || (WeaponTemplate.WeaponCat != 'shotgun' && WeaponTemplate.WeaponCat != 'SawedOffShotgun'))
+			return 0;
+	}
 
 	Tiles = Attacker.TileDistanceBetween(TargetUnit);
 	FalloffIndex = Tiles;
