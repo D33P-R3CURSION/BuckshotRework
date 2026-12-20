@@ -13,7 +13,6 @@ class X2DownloadableContentInfo_BuckshotRework extends X2DownloadableContentInfo
 var config WeaponDamageValue SawedOffCVBaseDamage;
 var config WeaponDamageValue SawedOffMGBaseDamage;
 var config WeaponDamageValue SawedOffBMBaseDamage;
-var config int CritBonus;
 
 /// <summary>
 /// This method is run if the player loads a saved game that was created prior to this DLC / Mod being installed, and allows the 
@@ -71,10 +70,11 @@ static function AddBuckshotFalloffToWeapon(X2WeaponTemplate WeaponTemplate)
 	if (WeaponTemplate.WeaponCat != 'shotgun' && WeaponTemplate.WeaponCat != 'SawedOffShotgun')
 		return;
 
-	ApplySawedOffBaseDamage(WeaponTemplate);
+	if (WeaponTemplate.WeaponCat == 'SawedOffShotgun')
+		ApplySawedOffBaseDamage(WeaponTemplate);
+
 	if (WeaponTemplate.Abilities.Find('DamageModifierCovertype') == INDEX_NONE)
 		WeaponTemplate.Abilities.AddItem('DamageModifierCovertype');
-	WeaponTemplate.CritChance += default.CritBonus;
 
 	if (WeaponTemplate.Abilities.Find('BuckshotDamageFalloff') == INDEX_NONE)
 		WeaponTemplate.Abilities.AddItem('BuckshotDamageFalloff');
@@ -108,18 +108,6 @@ static function PatchUnderbarrelShotguns(X2ItemTemplateManager ItemTemplateManag
 	AbilityNames.AddItem('Fire_UBS_Conv');
 	AbilityNames.AddItem('Fire_UBS_Mag');
 	AbilityNames.AddItem('Fire_UBS_Beam');
-	AbilityTemplateManager = class'X2AbilityTemplateManager'.static.GetAbilityTemplateManager();
-
-	foreach AbilityNames(AbilityName)
-	{
-		AbilityTemplate = AbilityTemplateManager.FindAbilityTemplate(AbilityName);
-		if (AbilityTemplate == none)
-			continue;
-
-		ToHitCalc = X2AbilityToHitCalc_StandardAim(AbilityTemplate.AbilityToHitCalc);
-		if (ToHitCalc != none)
-			ToHitCalc.BuiltInCritMod += default.CritBonus;
-	}
 }
 
 static function ApplySawedOffBaseDamage(X2WeaponTemplate WeaponTemplate)
